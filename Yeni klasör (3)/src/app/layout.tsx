@@ -4,15 +4,16 @@ import { Nav } from '../components/Nav';
 
 export const metadata: Metadata = {
   title: 'TraderPro',
-  description: 'Crypto trader marketplace built with Next.js and Supabase.',
+  description: 'Eksper kripto yatırımcılarından birebir mentorluk alın.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-slate-950 text-slate-100">
+    <html lang="tr">
+      <body className="min-h-screen bg-slate-950 text-slate-50 antialiased">
+        <div className="background-grid" aria-hidden />
         <Nav />
-        <main className="mx-auto w-full max-w-4xl px-4 py-10">{children}</main>
+        <main className="relative mx-auto w-full max-w-5xl px-4 pb-16 pt-10">{children}</main>
       </body>
     </html>
   );

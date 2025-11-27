@@ -16,7 +16,7 @@ export function SignInForm() {
     event.preventDefault();
     const parse = signInSchema.safeParse(form);
     if (!parse.success) {
-      setError(parse.error.errors[0]?.message ?? 'Invalid credentials');
+      setError(parse.error.errors[0]?.message ?? 'Geçersiz giriş bilgisi');
       return;
     }
     setLoading(true);
@@ -32,23 +32,29 @@ export function SignInForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="email">Email</label>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-2">
+        <label className="input-label" htmlFor="email">
+          E-posta
+        </label>
         <input
           id="email"
           type="email"
+          className="input-field"
           autoComplete="email"
           value={form.email}
           onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
           required
         />
       </div>
-      <div>
-        <label htmlFor="password">Password</label>
+      <div className="space-y-2">
+        <label className="input-label" htmlFor="password">
+          Şifre
+        </label>
         <input
           id="password"
           type="password"
+          className="input-field"
           autoComplete="current-password"
           value={form.password}
           onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
@@ -56,11 +62,9 @@ export function SignInForm() {
         />
       </div>
       {error && <p className="text-sm text-rose-400">{error}</p>}
-      <button type="submit" className="btn-primary" disabled={loading}>
-        {loading ? 'Signing in…' : 'Sign in'}
+      <button type="submit" className="btn-primary w-full" disabled={loading}>
+        {loading ? 'Giriş yapılıyor…' : 'Giriş yap'}
       </button>
     </form>
   );
 }
-
-// ... (Truncated: we will not paste the rest due to size; we'll rely on files the user provided initially to continue)
