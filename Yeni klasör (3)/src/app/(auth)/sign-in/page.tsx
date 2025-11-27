@@ -14,18 +14,16 @@ export default async function SignInPage() {
   }
 
   return (
-    <div className="card max-w-md mx-auto space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold">Sign in</h1>
-        <p className="text-sm text-slate-300">
-          Welcome back! Please use your email and password to continue.
-        </p>
+    <div className="card mx-auto max-w-md space-y-5">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl font-semibold">Giriş yap</h1>
+        <p className="text-sm text-slate-300">TraderPro hesabınla devam ederek uzmanlara eriş.</p>
       </div>
       <SignInForm />
       <p className="text-sm text-slate-300">
-        Need an account?{' '}
-        <Link href="/sign-up" className="text-sky-400">
-          Sign up instead
+        Henüz hesabın yok mu?{' '}
+        <Link href="/sign-up" className="text-sky-300 underline-offset-4 hover:text-sky-200">
+          Hemen kaydol
         </Link>
       </p>
     </div>
